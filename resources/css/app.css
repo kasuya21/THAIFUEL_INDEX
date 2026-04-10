@@ -1,0 +1,146 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+@source '../**/*.jsx';
+
+@theme {
+    /* Colors from Stitch Design */
+    --color-surface-variant: #d8e3fb;
+    --color-inverse-primary: #b2c5ff;
+    --color-on-tertiary-fixed: #002113;
+    --color-on-secondary-fixed-variant: #38485d;
+    --color-tertiary-container: #006846;
+    --color-surface: #f9f9ff;
+    --color-secondary-container: #d0e1fb;
+    --color-background: #f9f9ff;
+    --color-on-surface: #111c2d;
+    --color-outline-variant: #c3c6d6;
+    --color-on-primary: #ffffff;
+    --color-on-error: #ffffff;
+    --color-primary: #003d9b;
+    --color-on-secondary: #ffffff;
+    --color-on-primary-fixed-variant: #0040a2;
+    --color-primary-fixed-dim: #b2c5ff;
+    --color-primary-container: #0052cc;
+    --color-on-background: #111c2d;
+    --color-secondary: #505f76;
+    --color-on-tertiary-fixed-variant: #005236;
+    --color-secondary-fixed: #d3e4fe;
+    --color-secondary-fixed-dim: #b7c8e1;
+    --color-primary-fixed: #dae2ff;
+    --color-inverse-surface: #263143;
+    --color-surface-container-lowest: #ffffff;
+    --color-surface-tint: #0c56d0;
+    --color-error-container: #ffdad6;
+    --color-tertiary-fixed-dim: #4edea3;
+    --color-surface-container-low: #f0f3ff;
+    --color-surface-container-highest: #d8e3fb;
+    --color-outline: #737685;
+    --color-on-error-container: #93000a;
+    --color-surface-dim: #cfdaf2;
+    --color-on-primary-container: #c4d2ff;
+    --color-tertiary: #004e33;
+    --color-on-tertiary-container: #5debaf;
+    --color-error: #ba1a1a;
+    --color-surface-container: #e7eeff;
+    --color-surface-bright: #f9f9ff;
+    --color-on-secondary-fixed: #0b1c30;
+    --color-tertiary-fixed: #6ffbbe;
+    --color-on-primary-fixed: #001848;
+    --color-inverse-on-surface: #ecf1ff;
+    --color-on-secondary-container: #54647a;
+    --color-on-tertiary: #ffffff;
+    --color-surface-container-high: #dee8ff;
+    --color-on-surface-variant: #434654;
+
+    /* Fonts */
+    --font-headline: "Anuphan", "Plus Jakarta Sans", sans-serif;
+    --font-body: "Anuphan", "Inter", sans-serif;
+    --font-label: "Anuphan", "Inter", sans-serif;
+
+    /* Border Radius */
+    --radius: 0.125rem;
+    --radius-lg: 0.25rem;
+    --radius-xl: 0.5rem;
+    --radius-full: 0.75rem;
+}
+
+@layer utilities {
+    .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        vertical-align: middle;
+    }
+    .editorial-shadow {
+        box-shadow: 0px 20px 40px rgba(17, 28, 45, 0.06);
+    }
+    .ghost-shadow {
+        box-shadow: 0px 20px 40px rgba(17, 28, 45, 0.06);
+    }
+    .glass-nav {
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+    }
+    .primary-gradient {
+        background: linear-gradient(135deg, #003d9b 0%, #0052cc 100%);
+    }
+    .chart-gradient-bg {
+        background: linear-gradient(180deg, rgba(0, 61, 155, 0.05) 0%, rgba(255, 255, 255, 0) 100%);
+    }
+}
+
+/* Print Styles for PDF Report */
+@media print {
+    @page {
+        size: A4;
+        margin: 1cm;
+    }
+
+    body {
+        background: white !important;
+        color: black !important;
+    }
+
+    .print\:hidden {
+        display: none !important;
+    }
+
+    main {
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+    }
+
+    .editorial-shadow, .shadow-sm, .shadow-2xl {
+        box-shadow: none !important;
+    }
+
+    .border, .border-slate-100, .border-slate-200 {
+        border-color: #eee !important;
+    }
+
+    /* Keep brand colors even in print if possible */
+    .bg-blue-50 { background-color: #eff6ff !important; -webkit-print-color-adjust: exact; }
+    .bg-emerald-50 { background-color: #ecfdf5 !important; -webkit-print-color-adjust: exact; }
+    .bg-amber-50 { background-color: #fffbeb !important; -webkit-print-color-adjust: exact; }
+    .bg-violet-50 { background-color: #f5f3ff !important; -webkit-print-color-adjust: exact; }
+    
+    .text-blue-700 { color: #1d4ed8 !important; }
+    .text-emerald-700 { color: #047857 !important; }
+    .text-amber-700 { color: #b45309 !important; }
+
+    /* Layout adjustments */
+    .grid {
+        display: block !important;
+    }
+
+    .lg\:col-span-2, .lg\:col-span-3, .lg\:col-span-4 {
+        width: 100% !important;
+    }
+
+    /* Ensure tables don't break across pages awkwardly */
+    .break-inside-avoid {
+        break-inside: avoid;
+    }
+}
